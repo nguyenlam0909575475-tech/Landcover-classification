@@ -1,0 +1,28 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.gradio/
+
+# Large training feature caches (>100 MB, only needed if re-running prepare_models.py offline)
+artifacts/feature_cache/
+artifacts/models_all21/
+artifacts/charts/
+
+# Keep ONLY the 3 active champion models (knn_2, rf_2, svm_3) in Git (<51 MB total)
+artifacts/models/knn_1.joblib
+artifacts/models/knn_3.joblib
+artifacts/models/rf_1.joblib
+artifacts/models/rf_3.joblib
+artifacts/models/svm_1.joblib
+artifacts/models/svm_2.joblib
+
+# Optional offline helper scripts not part of the live web app
+cache_all_21_models.py
+plot_7combos_metrics.py
+setup_demo_cases.py

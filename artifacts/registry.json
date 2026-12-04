@@ -1,0 +1,562 @@
+{
+  "scaling": "StandardScaler (Z-score: μ=0, σ=1)",
+  "dataset": "EuroSAT RGB (64×64×3 uint8, 27.000 ảnh)",
+  "splits": {
+    "train": 18900,
+    "validation": 5400,
+    "test": 2700
+  },
+  "class_names": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "models": [
+    {
+      "id": "knn_1",
+      "family": "KNN",
+      "tier": 1,
+      "short_label": "KNN1 - HSV",
+      "dropdown_label": "KNN1 - HSV",
+      "feature_ui_name": "HSV",
+      "feature_cols": [
+        "HSV"
+      ],
+      "is_champion": false,
+      "best_params": {
+        "n_neighbors": 5,
+        "metric": "manhattan",
+        "weights": "distance"
+      },
+      "cv_f1": 0.7823,
+      "val_f1": 0.7867,
+      "dim": 96,
+      "temperature": null,
+      "fit_sec": 0.31,
+      "test_acc": 0.8148,
+      "balanced_acc": 0.8091,
+      "test_macro_f1": 0.8072,
+      "model_file": "models/knn_1.joblib"
+    },
+    {
+      "id": "knn_2",
+      "family": "KNN",
+      "tier": 2,
+      "short_label": "KNN2 - HSV + LBP",
+      "dropdown_label": "KNN2 - HSV + LBP",
+      "feature_ui_name": "HSV + LBP",
+      "feature_cols": [
+        "HSV",
+        "LBP"
+      ],
+      "is_champion": true,
+      "best_params": {
+        "n_neighbors": 11,
+        "metric": "manhattan",
+        "weights": "distance"
+      },
+      "cv_f1": 0.8368,
+      "val_f1": 0.8476,
+      "dim": 352,
+      "temperature": null,
+      "fit_sec": 0.82,
+      "test_acc": 0.8737,
+      "balanced_acc": 0.8684,
+      "test_macro_f1": 0.8614,
+      "model_file": "models/knn_2.joblib"
+    },
+    {
+      "id": "knn_3",
+      "family": "KNN",
+      "tier": 3,
+      "short_label": "KNN3 - HSV + LBP + HOG",
+      "dropdown_label": "KNN3 - HSV + LBP + HOG",
+      "feature_ui_name": "HSV + LBP + HOG",
+      "feature_cols": [
+        "HSV",
+        "HOG",
+        "LBP"
+      ],
+      "is_champion": false,
+      "best_params": {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "distance"
+      },
+      "cv_f1": 0.5542,
+      "val_f1": 0.5725,
+      "dim": 2116,
+      "temperature": null,
+      "fit_sec": 4.14,
+      "test_acc": 0.63,
+      "balanced_acc": 0.5983,
+      "test_macro_f1": 0.5767,
+      "model_file": "models/knn_3.joblib"
+    },
+    {
+      "id": "rf_1",
+      "family": "Random Forest",
+      "tier": 1,
+      "short_label": "RF1 - HSV",
+      "dropdown_label": "RF1 - HSV",
+      "feature_ui_name": "HSV",
+      "feature_cols": [
+        "HSV"
+      ],
+      "is_champion": false,
+      "best_params": {
+        "max_depth": null,
+        "min_samples_split": 2,
+        "n_estimators": 300
+      },
+      "cv_f1": 0.8169,
+      "val_f1": 0.8308,
+      "dim": 96,
+      "temperature": null,
+      "fit_sec": 6.28,
+      "test_acc": 0.8556,
+      "balanced_acc": 0.8485,
+      "test_macro_f1": 0.8477,
+      "model_file": "models/rf_1.joblib"
+    },
+    {
+      "id": "rf_2",
+      "family": "Random Forest",
+      "tier": 2,
+      "short_label": "RF2 - HSV + LBP",
+      "dropdown_label": "RF2 - HSV + LBP",
+      "feature_ui_name": "HSV + LBP",
+      "feature_cols": [
+        "HSV",
+        "LBP"
+      ],
+      "is_champion": true,
+      "best_params": {
+        "max_depth": 35,
+        "min_samples_split": 5,
+        "n_estimators": 300
+      },
+      "cv_f1": 0.8584,
+      "val_f1": 0.865,
+      "dim": 352,
+      "temperature": null,
+      "fit_sec": 10.92,
+      "test_acc": 0.8904,
+      "balanced_acc": 0.8839,
+      "test_macro_f1": 0.8825,
+      "model_file": "models/rf_2.joblib"
+    },
+    {
+      "id": "rf_3",
+      "family": "Random Forest",
+      "tier": 3,
+      "short_label": "RF3 - HSV + LBP + HOG",
+      "dropdown_label": "RF3 - HSV + LBP + HOG",
+      "feature_ui_name": "HSV + LBP + HOG",
+      "feature_cols": [
+        "HSV",
+        "HOG",
+        "LBP"
+      ],
+      "is_champion": false,
+      "best_params": {
+        "max_depth": null,
+        "min_samples_split": 5,
+        "n_estimators": 300
+      },
+      "cv_f1": 0.8445,
+      "val_f1": 0.8549,
+      "dim": 2116,
+      "temperature": null,
+      "fit_sec": 235.02,
+      "test_acc": 0.8756,
+      "balanced_acc": 0.869,
+      "test_macro_f1": 0.8677,
+      "model_file": "models/rf_3.joblib"
+    },
+    {
+      "id": "svm_1",
+      "family": "SVM",
+      "tier": 1,
+      "short_label": "SVM1 - HSV",
+      "dropdown_label": "SVM1 - HSV",
+      "feature_ui_name": "HSV",
+      "feature_cols": [
+        "HSV"
+      ],
+      "is_champion": false,
+      "best_params": {
+        "C": 10.0
+      },
+      "cv_f1": 0.5973,
+      "val_f1": 0.5944,
+      "dim": 96,
+      "temperature": 0.35113,
+      "fit_sec": 21.95,
+      "test_acc": 0.6222,
+      "balanced_acc": 0.6158,
+      "test_macro_f1": 0.5897,
+      "model_file": "models/svm_1.joblib"
+    },
+    {
+      "id": "svm_2",
+      "family": "SVM",
+      "tier": 2,
+      "short_label": "SVM2 - HSV + LBP",
+      "dropdown_label": "SVM2 - HSV + LBP",
+      "feature_ui_name": "HSV + LBP",
+      "feature_cols": [
+        "HSV",
+        "LBP"
+      ],
+      "is_champion": false,
+      "best_params": {
+        "C": 0.1
+      },
+      "cv_f1": 0.8296,
+      "val_f1": 0.8389,
+      "dim": 352,
+      "temperature": 0.42021,
+      "fit_sec": 21.96,
+      "test_acc": 0.8648,
+      "balanced_acc": 0.8592,
+      "test_macro_f1": 0.8568,
+      "model_file": "models/svm_2.joblib"
+    },
+    {
+      "id": "svm_3",
+      "family": "SVM",
+      "tier": 3,
+      "short_label": "SVM3 - HSV + LBP + HOG",
+      "dropdown_label": "SVM3 - HSV + LBP + HOG",
+      "feature_ui_name": "HSV + LBP + HOG",
+      "feature_cols": [
+        "HSV",
+        "HOG",
+        "LBP"
+      ],
+      "is_champion": true,
+      "best_params": {
+        "C": 0.001
+      },
+      "cv_f1": 0.8353,
+      "val_f1": 0.8484,
+      "dim": 2116,
+      "temperature": 0.27888,
+      "fit_sec": 111.91,
+      "test_acc": 0.8674,
+      "balanced_acc": 0.8626,
+      "test_macro_f1": 0.8618,
+      "model_file": "models/svm_3.joblib"
+    }
+  ],
+  "test_samples": [
+    {
+      "filename": "AnnualCrop/AnnualCrop_1775.jpg",
+      "rel_path": "Dataset/EuroSAT/AnnualCrop/AnnualCrop_1775.jpg",
+      "label": 0,
+      "class_name": "AnnualCrop"
+    },
+    {
+      "filename": "AnnualCrop/AnnualCrop_2346.jpg",
+      "rel_path": "Dataset/EuroSAT/AnnualCrop/AnnualCrop_2346.jpg",
+      "label": 0,
+      "class_name": "AnnualCrop"
+    },
+    {
+      "filename": "AnnualCrop/AnnualCrop_1605.jpg",
+      "rel_path": "Dataset/EuroSAT/AnnualCrop/AnnualCrop_1605.jpg",
+      "label": 0,
+      "class_name": "AnnualCrop"
+    },
+    {
+      "filename": "AnnualCrop/AnnualCrop_1733.jpg",
+      "rel_path": "Dataset/EuroSAT/AnnualCrop/AnnualCrop_1733.jpg",
+      "label": 0,
+      "class_name": "AnnualCrop"
+    },
+    {
+      "filename": "AnnualCrop/AnnualCrop_1767.jpg",
+      "rel_path": "Dataset/EuroSAT/AnnualCrop/AnnualCrop_1767.jpg",
+      "label": 0,
+      "class_name": "AnnualCrop"
+    },
+    {
+      "filename": "Forest/Forest_2625.jpg",
+      "rel_path": "Dataset/EuroSAT/Forest/Forest_2625.jpg",
+      "label": 1,
+      "class_name": "Forest"
+    },
+    {
+      "filename": "Forest/Forest_1164.jpg",
+      "rel_path": "Dataset/EuroSAT/Forest/Forest_1164.jpg",
+      "label": 1,
+      "class_name": "Forest"
+    },
+    {
+      "filename": "Forest/Forest_2752.jpg",
+      "rel_path": "Dataset/EuroSAT/Forest/Forest_2752.jpg",
+      "label": 1,
+      "class_name": "Forest"
+    },
+    {
+      "filename": "Forest/Forest_1191.jpg",
+      "rel_path": "Dataset/EuroSAT/Forest/Forest_1191.jpg",
+      "label": 1,
+      "class_name": "Forest"
+    },
+    {
+      "filename": "Forest/Forest_1121.jpg",
+      "rel_path": "Dataset/EuroSAT/Forest/Forest_1121.jpg",
+      "label": 1,
+      "class_name": "Forest"
+    },
+    {
+      "filename": "HerbaceousVegetation/HerbaceousVegetation_2947.jpg",
+      "rel_path": "Dataset/EuroSAT/HerbaceousVegetation/HerbaceousVegetation_2947.jpg",
+      "label": 2,
+      "class_name": "HerbaceousVegetation"
+    },
+    {
+      "filename": "HerbaceousVegetation/HerbaceousVegetation_252.jpg",
+      "rel_path": "Dataset/EuroSAT/HerbaceousVegetation/HerbaceousVegetation_252.jpg",
+      "label": 2,
+      "class_name": "HerbaceousVegetation"
+    },
+    {
+      "filename": "HerbaceousVegetation/HerbaceousVegetation_1807.jpg",
+      "rel_path": "Dataset/EuroSAT/HerbaceousVegetation/HerbaceousVegetation_1807.jpg",
+      "label": 2,
+      "class_name": "HerbaceousVegetation"
+    },
+    {
+      "filename": "HerbaceousVegetation/HerbaceousVegetation_1014.jpg",
+      "rel_path": "Dataset/EuroSAT/HerbaceousVegetation/HerbaceousVegetation_1014.jpg",
+      "label": 2,
+      "class_name": "HerbaceousVegetation"
+    },
+    {
+      "filename": "HerbaceousVegetation/HerbaceousVegetation_633.jpg",
+      "rel_path": "Dataset/EuroSAT/HerbaceousVegetation/HerbaceousVegetation_633.jpg",
+      "label": 2,
+      "class_name": "HerbaceousVegetation"
+    },
+    {
+      "filename": "Highway/Highway_619.jpg",
+      "rel_path": "Dataset/EuroSAT/Highway/Highway_619.jpg",
+      "label": 3,
+      "class_name": "Highway"
+    },
+    {
+      "filename": "Highway/Highway_1861.jpg",
+      "rel_path": "Dataset/EuroSAT/Highway/Highway_1861.jpg",
+      "label": 3,
+      "class_name": "Highway"
+    },
+    {
+      "filename": "Highway/Highway_1626.jpg",
+      "rel_path": "Dataset/EuroSAT/Highway/Highway_1626.jpg",
+      "label": 3,
+      "class_name": "Highway"
+    },
+    {
+      "filename": "Highway/Highway_1120.jpg",
+      "rel_path": "Dataset/EuroSAT/Highway/Highway_1120.jpg",
+      "label": 3,
+      "class_name": "Highway"
+    },
+    {
+      "filename": "Highway/Highway_872.jpg",
+      "rel_path": "Dataset/EuroSAT/Highway/Highway_872.jpg",
+      "label": 3,
+      "class_name": "Highway"
+    },
+    {
+      "filename": "Industrial/Industrial_640.jpg",
+      "rel_path": "Dataset/EuroSAT/Industrial/Industrial_640.jpg",
+      "label": 4,
+      "class_name": "Industrial"
+    },
+    {
+      "filename": "Industrial/Industrial_944.jpg",
+      "rel_path": "Dataset/EuroSAT/Industrial/Industrial_944.jpg",
+      "label": 4,
+      "class_name": "Industrial"
+    },
+    {
+      "filename": "Industrial/Industrial_1117.jpg",
+      "rel_path": "Dataset/EuroSAT/Industrial/Industrial_1117.jpg",
+      "label": 4,
+      "class_name": "Industrial"
+    },
+    {
+      "filename": "Industrial/Industrial_383.jpg",
+      "rel_path": "Dataset/EuroSAT/Industrial/Industrial_383.jpg",
+      "label": 4,
+      "class_name": "Industrial"
+    },
+    {
+      "filename": "Industrial/Industrial_2143.jpg",
+      "rel_path": "Dataset/EuroSAT/Industrial/Industrial_2143.jpg",
+      "label": 4,
+      "class_name": "Industrial"
+    },
+    {
+      "filename": "Pasture/Pasture_568.jpg",
+      "rel_path": "Dataset/EuroSAT/Pasture/Pasture_568.jpg",
+      "label": 5,
+      "class_name": "Pasture"
+    },
+    {
+      "filename": "Pasture/Pasture_564.jpg",
+      "rel_path": "Dataset/EuroSAT/Pasture/Pasture_564.jpg",
+      "label": 5,
+      "class_name": "Pasture"
+    },
+    {
+      "filename": "Pasture/Pasture_1876.jpg",
+      "rel_path": "Dataset/EuroSAT/Pasture/Pasture_1876.jpg",
+      "label": 5,
+      "class_name": "Pasture"
+    },
+    {
+      "filename": "Pasture/Pasture_305.jpg",
+      "rel_path": "Dataset/EuroSAT/Pasture/Pasture_305.jpg",
+      "label": 5,
+      "class_name": "Pasture"
+    },
+    {
+      "filename": "Pasture/Pasture_169.jpg",
+      "rel_path": "Dataset/EuroSAT/Pasture/Pasture_169.jpg",
+      "label": 5,
+      "class_name": "Pasture"
+    },
+    {
+      "filename": "PermanentCrop/PermanentCrop_147.jpg",
+      "rel_path": "Dataset/EuroSAT/PermanentCrop/PermanentCrop_147.jpg",
+      "label": 6,
+      "class_name": "PermanentCrop"
+    },
+    {
+      "filename": "PermanentCrop/PermanentCrop_831.jpg",
+      "rel_path": "Dataset/EuroSAT/PermanentCrop/PermanentCrop_831.jpg",
+      "label": 6,
+      "class_name": "PermanentCrop"
+    },
+    {
+      "filename": "PermanentCrop/PermanentCrop_1190.jpg",
+      "rel_path": "Dataset/EuroSAT/PermanentCrop/PermanentCrop_1190.jpg",
+      "label": 6,
+      "class_name": "PermanentCrop"
+    },
+    {
+      "filename": "PermanentCrop/PermanentCrop_2345.jpg",
+      "rel_path": "Dataset/EuroSAT/PermanentCrop/PermanentCrop_2345.jpg",
+      "label": 6,
+      "class_name": "PermanentCrop"
+    },
+    {
+      "filename": "PermanentCrop/PermanentCrop_1135.jpg",
+      "rel_path": "Dataset/EuroSAT/PermanentCrop/PermanentCrop_1135.jpg",
+      "label": 6,
+      "class_name": "PermanentCrop"
+    },
+    {
+      "filename": "Residential/Residential_607.jpg",
+      "rel_path": "Dataset/EuroSAT/Residential/Residential_607.jpg",
+      "label": 7,
+      "class_name": "Residential"
+    },
+    {
+      "filename": "Residential/Residential_2903.jpg",
+      "rel_path": "Dataset/EuroSAT/Residential/Residential_2903.jpg",
+      "label": 7,
+      "class_name": "Residential"
+    },
+    {
+      "filename": "Residential/Residential_177.jpg",
+      "rel_path": "Dataset/EuroSAT/Residential/Residential_177.jpg",
+      "label": 7,
+      "class_name": "Residential"
+    },
+    {
+      "filename": "Residential/Residential_305.jpg",
+      "rel_path": "Dataset/EuroSAT/Residential/Residential_305.jpg",
+      "label": 7,
+      "class_name": "Residential"
+    },
+    {
+      "filename": "Residential/Residential_25.jpg",
+      "rel_path": "Dataset/EuroSAT/Residential/Residential_25.jpg",
+      "label": 7,
+      "class_name": "Residential"
+    },
+    {
+      "filename": "River/River_1791.jpg",
+      "rel_path": "Dataset/EuroSAT/River/River_1791.jpg",
+      "label": 8,
+      "class_name": "River"
+    },
+    {
+      "filename": "River/River_1452.jpg",
+      "rel_path": "Dataset/EuroSAT/River/River_1452.jpg",
+      "label": 8,
+      "class_name": "River"
+    },
+    {
+      "filename": "River/River_1673.jpg",
+      "rel_path": "Dataset/EuroSAT/River/River_1673.jpg",
+      "label": 8,
+      "class_name": "River"
+    },
+    {
+      "filename": "River/River_900.jpg",
+      "rel_path": "Dataset/EuroSAT/River/River_900.jpg",
+      "label": 8,
+      "class_name": "River"
+    },
+    {
+      "filename": "River/River_1919.jpg",
+      "rel_path": "Dataset/EuroSAT/River/River_1919.jpg",
+      "label": 8,
+      "class_name": "River"
+    },
+    {
+      "filename": "SeaLake/SeaLake_205.jpg",
+      "rel_path": "Dataset/EuroSAT/SeaLake/SeaLake_205.jpg",
+      "label": 9,
+      "class_name": "SeaLake"
+    },
+    {
+      "filename": "SeaLake/SeaLake_113.jpg",
+      "rel_path": "Dataset/EuroSAT/SeaLake/SeaLake_113.jpg",
+      "label": 9,
+      "class_name": "SeaLake"
+    },
+    {
+      "filename": "SeaLake/SeaLake_2610.jpg",
+      "rel_path": "Dataset/EuroSAT/SeaLake/SeaLake_2610.jpg",
+      "label": 9,
+      "class_name": "SeaLake"
+    },
+    {
+      "filename": "SeaLake/SeaLake_741.jpg",
+      "rel_path": "Dataset/EuroSAT/SeaLake/SeaLake_741.jpg",
+      "label": 9,
+      "class_name": "SeaLake"
+    },
+    {
+      "filename": "SeaLake/SeaLake_2607.jpg",
+      "rel_path": "Dataset/EuroSAT/SeaLake/SeaLake_2607.jpg",
+      "label": 9,
+      "class_name": "SeaLake"
+    }
+  ]
+}
